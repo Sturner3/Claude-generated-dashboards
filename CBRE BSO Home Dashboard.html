@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBRE BSO — Power BI Homepage Links</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cbre-green:   #003F2D;
+    --accent-green: #17E88F;
+    --dark-green:   #012A2D;
+    --dark-grey:    #435254;
+    --light-grey:   #CAD1D3;
+    --midnight:     #032842;
+    --sage:         #538184;
+    --sage-tint:    #96B3B6;
+    --celadon:      #80BBAD;
+    --celadon-tint: #C0D4CB;
+    --wheat:        #DBD99A;
+    --wheat-tint:   #EFECD2;
+    --cement:       #7F8480;
+    --cement-tint:  #CBCDCB;
+    --ff-head:  'Times New Roman', serif;
+    --ff-body:  Tahoma, sans-serif;
+    --ff-mono:  'Space Mono', monospace;
+    --ff-dense: 'Barlow Condensed', sans-serif;
+  }
+  html, body { height: 100%; }
+  body { font-family: var(--ff-body); background: #f0f2f1; color: var(--dark-grey); min-height: 100vh; }
+
+  .page { display: none; min-height: 100vh; flex-direction: column; }
+  .page.active { display: flex; }
+
+  /* ── Shared: top bar ── */
+  .top-bar {
+    background: var(--cbre-green);
+    padding: 0 2.5rem;
+    display: flex; align-items: stretch; justify-content: space-between;
+    min-height: 64px; flex-shrink: 0;
+  }
+  .top-bar-left  { display: flex; align-items: center; gap: 20px; }
+  .cbre-wordmark { font-family: var(--ff-head); font-size: 26px; font-weight: 600; color: #fff; letter-spacing: 0.04em; line-height: 1; cursor: pointer; }
+  .cbre-wordmark:hover { opacity: .85; }
+  .los-divider   { width: 2px; height: 32px; background: var(--accent-green); flex-shrink: 0; }
+  .top-bar-title { font-family: var(--ff-body); font-size: 13px; color: rgba(255,255,255,0.75); }
+  .top-bar-right { display: flex; align-items: center; gap: 16px; }
+  .top-bar-date  { font-family: var(--ff-mono); font-size: 9px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.08em; }
+  .los-bar       { height: 5px; background: var(--accent-green); flex-shrink: 0; }
+
+  .back-btn {
+    font-family: var(--ff-dense); font-size: 12px; font-weight: 500;
+    color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 2px;
+    padding: 5px 12px; cursor: pointer; letter-spacing: 0.05em;
+    text-transform: uppercase; transition: background .15s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .back-btn:hover { background: rgba(255,255,255,0.18); }
+
+  /* ── Shared: footer ── */
+  .footer-bar {
+    background: var(--cbre-green); padding: 12px 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px; margin-top: auto; flex-shrink: 0;
+  }
+  .footer-bar span { font-family: var(--ff-mono); font-size: 9px; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.08em; }
+  .accent-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-green); display: inline-block; margin-right: 6px; vertical-align: middle; }
+
+  /* ── Shared: container ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 2.5rem 2rem 3rem; flex: 1; }
+
+  /* ── Shared: section label ── */
+  .section-label {
+    font-family: var(--ff-mono); font-size: 9px; letter-spacing: 0.1em;
+    color: var(--cement); text-transform: uppercase; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--light-grey); }
+
+  /* ── Shared: link cards ── */
+  .links-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+
+  .link-card {
+    background: #fff; border: 1px solid var(--light-grey);
+    border-left: 3px solid var(--celadon); border-radius: 4px;
+    padding: 11px 14px; display: flex; flex-direction: column; gap: 6px;
+    text-decoration: none; transition: border-color .15s, box-shadow .15s;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.05); color: var(--dark-grey);
+  }
+  .link-card:hover { border-left-color: var(--cbre-green); box-shadow: 2px 4px 12px rgba(0,63,45,0.12); }
+  .link-card.pbi   { border-left-color: var(--celadon); }
+  .link-card.sheet { border-left-color: var(--wheat); }
+  .link-card.sp    { border-left-color: var(--sage); }
+  .link-card.ppt   { border-left-color: var(--sage-tint); }
+  .link-card.org   { border-left-color: var(--cement); }
+  .link-card.soon  { border-left-color: var(--cement-tint); opacity: 0.5; pointer-events: none; }
+
+  .link-card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .link-card-title  { font-size: 12px; font-weight: 700; color: var(--cbre-green); display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; line-height: 1.35; }
+  .link-card-title i { font-size: 13px; flex-shrink: 0; }
+  .link-type { font-family: var(--ff-dense); font-size: 9px; font-weight: 500; padding: 2px 6px; border-radius: 2px; text-transform: uppercase; letter-spacing: 0.06em; flex-shrink: 0; }
+  .link-type.pbi   { background: var(--celadon-tint); color: var(--cbre-green); }
+  .link-type.sheet { background: var(--wheat-tint);   color: var(--dark-grey); }
+  .link-type.sp    { background: var(--sage-tint);    color: #fff; }
+  .link-type.ppt   { background: var(--cement-tint);  color: var(--dark-grey); }
+  .link-type.org   { background: var(--cement-tint);  color: var(--dark-grey); }
+  .link-type.soon  { background: #f0f2f1; color: var(--cement); }
+
+  .link-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .link-card-owner { font-size: 10px; color: var(--cement); display: flex; align-items: center; gap: 5px; }
+  .link-card-owner i { font-size: 11px; }
+
+  .refresh-chip { font-family: var(--ff-dense); font-size: 9px; font-weight: 500; padding: 2px 7px; border-radius: 2px; letter-spacing: 0.03em; display: flex; align-items: center; gap: 5px; }
+  .refresh-chip .rdot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+  .refresh-chip.daily    { background: var(--celadon-tint); color: var(--cbre-green); }
+  .refresh-chip.daily .rdot { background: var(--celadon); }
+  .refresh-chip.monthly  { background: var(--wheat-tint); color: var(--dark-grey); }
+  .refresh-chip.monthly .rdot { background: var(--wheat); }
+  .refresh-chip.quarterly { background: #f0f2f1; color: var(--cement); }
+  .refresh-chip.quarterly .rdot { background: var(--sage-tint); }
+  .refresh-chip.arrears  { background: #f0f2f1; color: var(--cement); }
+  .refresh-chip.arrears .rdot { background: var(--sage); }
+
+  .wip-badge { font-family: var(--ff-dense); font-size: 9px; font-weight: 500; padding: 2px 5px; border-radius: 2px; background: var(--wheat-tint); color: #8a6200; border: 1px solid var(--wheat); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+
+  /* ══════════════════════
+     HOME PAGE
+  ══════════════════════ */
+  #page-home .container { display: flex; flex-direction: column; align-items: center; padding-top: 3rem; padding-bottom: 3rem; }
+
+  .home-intro { text-align: center; margin-bottom: 2.5rem; }
+  .home-intro h1 { font-family: var(--ff-head); font-size: 30px; font-weight: 600; color: var(--cbre-green); margin-bottom: 8px; line-height: 1.2; }
+  .home-intro p  { font-size: 13px; color: var(--cement); max-width: 500px; margin: 0 auto; line-height: 1.6; }
+
+  .home-search-wrap {
+    position: relative; width: 100%; max-width: 480px; margin-bottom: 2.5rem;
+  }
+  .home-search-wrap i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--cement); font-size: 15px; pointer-events: none; }
+  input.home-search {
+    width: 100%; background: #fff; border: 1px solid var(--light-grey);
+    border-radius: 2px; padding: 10px 12px 10px 36px;
+    color: var(--dark-grey); font-family: var(--ff-body); font-size: 13px;
+    outline: none; transition: border-color .15s;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.05);
+  }
+  input.home-search::placeholder { color: var(--cement); }
+  input.home-search:focus { border-color: var(--cbre-green); }
+
+  .home-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; width: 100%; }
+
+  .home-card {
+    background: #fff; border: 1px solid var(--light-grey); border-radius: 4px;
+    padding: 1.5rem 1.4rem 1.25rem; cursor: pointer;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.07);
+    transition: box-shadow .2s, transform .15s, border-color .15s;
+    display: flex; flex-direction: column; gap: 10px;
+    position: relative; overflow: hidden;
+  }
+  .home-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 4px; background: var(--celadon); transition: background .2s;
+  }
+  .home-card:hover { box-shadow: 4px 8px 24px rgba(0,63,45,0.13); transform: translateY(-2px); border-color: var(--celadon); }
+  .home-card:hover::before { background: var(--cbre-green); }
+
+  .home-card-icon {
+    width: 40px; height: 40px; border-radius: 4px;
+    background: var(--celadon-tint); color: var(--cbre-green);
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+  }
+  .home-card-name { font-family: var(--ff-head); font-size: 17px; font-weight: 600; color: var(--cbre-green); line-height: 1.25; }
+  .home-card-count { font-family: var(--ff-mono); font-size: 9px; color: var(--cement); text-transform: uppercase; letter-spacing: 0.08em; }
+  .home-card-types { display: flex; flex-wrap: wrap; gap: 4px; }
+  .home-type-pill { font-family: var(--ff-dense); font-size: 9px; font-weight: 500; padding: 2px 7px; border-radius: 2px; background: var(--celadon-tint); color: var(--cbre-green); letter-spacing: 0.03em; text-transform: uppercase; }
+  .home-card-cta {
+    display: flex; align-items: center; gap: 6px;
+    font-family: var(--ff-dense); font-size: 12px; font-weight: 500;
+    color: var(--cbre-green); text-transform: uppercase; letter-spacing: 0.06em;
+    margin-top: auto; padding-top: 10px; border-top: 1px solid var(--light-grey);
+  }
+  .home-card-cta i { font-size: 14px; transition: transform .15s; }
+  .home-card:hover .home-card-cta i { transform: translateX(3px); }
+
+  /* ── Category page ── */
+  .page-title { margin-bottom: 2rem; }
+  .page-title h1 { font-family: var(--ff-head); font-size: 28px; font-weight: 600; color: var(--cbre-green); margin-bottom: 6px; }
+  .page-title p  { font-size: 13px; color: var(--cement); }
+
+  .stat-strip {
+    background: var(--cbre-green); border-radius: 4px;
+    padding: 14px 20px; display: flex; align-items: center;
+    gap: 28px; margin-bottom: 1.75rem; flex-wrap: wrap;
+  }
+  .stat-item { display: flex; align-items: baseline; gap: 8px; }
+  .stat-num   { font-family: var(--ff-head); font-size: 22px; font-weight: 600; color: #fff; line-height: 1; }
+  .stat-lbl   { font-family: var(--ff-dense); font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.05em; }
+  .stat-sep   { width: 1px; height: 26px; background: rgba(255,255,255,0.15); flex-shrink: 0; }
+
+  /* ── Hidden ── */
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ HOME PAGE ══════════════ -->
+<div id="page-home" class="page active">
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <span class="cbre-wordmark">CBRE</span>
+      <div class="los-divider"></div>
+      <span class="top-bar-title">BSO Analytics &nbsp;·&nbsp; Power BI Homepage Links</span>
+    </div>
+    <div class="top-bar-right">
+      <span class="top-bar-date">May 2026</span>
+    </div>
+  </div>
+  <div class="los-bar"></div>
+
+  <div class="container">
+    <div class="home-intro">
+      <h1>BSO Analytics Portal</h1>
+      <p>Access all Power BI dashboards, reports, and resources across BSO workstreams. Select a category to get started.</p>
+    </div>
+
+    <div class="home-search-wrap">
+      <i class="ti ti-search"></i>
+      <input class="home-search" type="text" id="homeSearch" placeholder="Search across all dashboards…" oninput="filterHome()">
+    </div>
+
+    <div class="home-grid" id="homeGrid"></div>
+  </div>
+
+  <div class="footer-bar">
+    <span>BSO Analytics &nbsp;|&nbsp; Power BI Homepage Links &nbsp;|&nbsp; Internal Reference</span>
+    <span><span class="accent-dot"></span>CBRE 2026</span>
+  </div>
+</div>
+
+
+<!-- ══════════════ CATEGORY PAGE ══════════════ -->
+<div id="page-category" class="page">
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <span class="cbre-wordmark" onclick="navigate('home')">CBRE</span>
+      <div class="los-divider"></div>
+      <span class="top-bar-title" id="cat-page-title">Category</span>
+    </div>
+    <div class="top-bar-right">
+      <button class="back-btn" onclick="navigate('home')"><i class="ti ti-arrow-left" aria-hidden="true"></i> All Categories</button>
+      <span class="top-bar-date">May 2026</span>
+    </div>
+  </div>
+  <div class="los-bar" id="cat-los-bar"></div>
+
+  <div class="container">
+    <div class="page-title">
+      <h1 id="cat-heading"></h1>
+      <p id="cat-desc"></p>
+    </div>
+
+    <div class="stat-strip" id="cat-stats"></div>
+
+    <div class="section-label" id="cat-section-label">Reports &amp; dashboards</div>
+    <div class="links-list" id="cat-links"></div>
+  </div>
+
+  <div class="footer-bar" id="cat-footer">
+    <span id="cat-footer-text">BSO Analytics &nbsp;|&nbsp; Internal Reference</span>
+    <span><span class="accent-dot"></span>CBRE 2026</span>
+  </div>
+</div>
+
+
+<!-- ══════════════ SEARCH RESULTS PAGE ══════════════ -->
+<div id="page-search" class="page">
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <span class="cbre-wordmark" onclick="navigate('home')">CBRE</span>
+      <div class="los-divider"></div>
+      <span class="top-bar-title">Search results</span>
+    </div>
+    <div class="top-bar-right">
+      <button class="back-btn" onclick="navigate('home')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Home</button>
+      <span class="top-bar-date">May 2026</span>
+    </div>
+  </div>
+  <div class="los-bar"></div>
+
+  <div class="container">
+    <div class="page-title">
+      <h1 id="search-heading">Results</h1>
+      <p id="search-desc"></p>
+    </div>
+    <div class="section-label">Matching dashboards</div>
+    <div class="links-list" id="search-links"></div>
+  </div>
+
+  <div class="footer-bar">
+    <span>BSO Analytics &nbsp;|&nbsp; Search Results &nbsp;|&nbsp; Internal Reference</span>
+    <span><span class="accent-dot"></span>CBRE 2026</span>
+  </div>
+</div>
+
+
+<script>
+/* ── Data ── */
+const CATS = [
+  { id:'global',     name:'Global Dashboard',    icon:'ti-world',            desc:'Cross-service KPIs, volumetrics, service catalogue and scope.',            color:'var(--celadon)' },
+  { id:'pma',        name:'PMA',                 icon:'ti-file-invoice',     desc:'PMA Ultimus, Pulse, SLA, AR analysis and capacity dashboards.',            color:'var(--celadon)' },
+  { id:'people',     name:'People',              icon:'ti-users',            desc:'People database, attrition, org chart, exit interviews and insights.',     color:'var(--celadon)' },
+  { id:'corporate',  name:'Corporate',           icon:'ti-building',         desc:'Corporate client dashboard and metrics (work in progress).',               color:'var(--celadon)' },
+  { id:'financials', name:'Financials',          icon:'ti-chart-line',       desc:'Financials dashboards including finance team restricted view.',            color:'var(--celadon)' },
+  { id:'bso',        name:'BSO',                 icon:'ti-layout-dashboard', desc:'BSO overview and executive summary reports.',                              color:'var(--celadon)' },
+  { id:'platform',   name:'Platform',            icon:'ti-server',           desc:'Audit & compliance, PMO projects summary and platform reports.',           color:'var(--celadon)' },
+  { id:'vmo',        name:'VMO',                 icon:'ti-briefcase',        desc:'Vendor management, BPO spend, contracts, procurement and consulting.',     color:'var(--celadon)' },
+  { id:'iar',        name:'IA&R',                icon:'ti-report-analytics', desc:'IA&R client dashboard.',                                                   color:'var(--celadon)' },
+  { id:'leadership', name:'Leadership Reports',  icon:'ti-presentation',     desc:'MBRs, QBRs, CFO decks, town hall examples and strategy documents.',       color:'var(--celadon)' },
+  { id:'clientcare', name:'Client Care',         icon:'ti-heart-handshake',  desc:'Global relationship management and service delivery summary reports.',    color:'var(--celadon)' },
+  { id:'odyssey',    name:'Odyssey',             icon:'ti-rocket',           desc:'Odyssey dashboard, KPI summary and BSO dashboard.',                       color:'var(--celadon)' },
+  { id:'portfolio',  name:'Portfolio Services',  icon:'ti-stack',            desc:'Portfolio services dashboards (coming soon).',                            color:'var(--celadon)' },
+  { id:'bto',        name:'BTO',                 icon:'ti-transform',        desc:'TTRP and BTO KPI dashboards.',                                            color:'var(--celadon)' },
+  { id:'gws',        name:'GWS',                 icon:'ti-building-skyscraper', desc:'GWS dashboards (coming soon).',                                        color:'var(--celadon)' },
+];
+
+const data = [
+  { cat:'Corporate',    name:'Corporate Client Dashboard',               url:'https://app.powerbi.com/groups/ebef90b5-7f66-48ec-a8eb-8deeca28d83b/reports/832e5b41-06b6-479f-9fe8-2ce0c7141064/ReportSection?experience=power-bi', owner:'BSO Analytics', refresh:'Monthly - EOM', wip:true },
+  { cat:'Corporate',    name:'Corporate Metrics',                        url:'https://app.powerbi.com/groups/ebef90b5-7f66-48ec-a8eb-8deeca28d83b/reports/ee40d57c-3e3a-4a4c-8325-df0a76412f0f/ReportSectionbf26b5b3c2e168e00bd1?experience=power-bi', owner:'BSO Analytics', refresh:'Monthly - EOM', wip:true },
+  { cat:'Financials',   name:'Financials Dashboard',                     url:'https://app.powerbi.com/links/AUyumTaz-g?ctid=0159e9d0-09a0-4edf-96ba-a3deea363c28&pbi_source=linkShare', owner:'BSO Analytics', refresh:'Daily' },
+  { cat:'Financials',   name:'Financials Dashboard – Finance Team',      url:'https://app.powerbi.com/links/J590tBPUdK?ctid=0159e9d0-09a0-4edf-96ba-a3deea363c28&pbi_source=linkShare', owner:'BSO Analytics', refresh:'Daily' },
+  { cat:'BSO',          name:'BSO Overview',                             url:'https://app.powerbi.com/groups/f389038c-d8f2-4857-bef0-9bdca7b5ebcd/reports/a6d19f41-8bc4-441a-a1bd-8f578b687b73/880b66d8128238112304?experience=power-bi', owner:'BSO Analytics', refresh:'Monthly - EOM' },
+  { cat:'BSO',          name:'Executive Summaries',                      url:'https://app.powerbi.com/groups/ebef90b5-7f66-48ec-a8eb-8deeca28d83b/reports/de065884-aec6-4b66-92ff-753026dfc1c3/ReportSectiondde419e8d577130d5759?experience=power-bi', owner:'BSO Analytics', refresh:'As needed' },
+  { cat:'Global Dashboard', name:'Cost KPI',                             url:'https://app.powerbi.com/links/MaRTUb_w-7?ctid=0159e9d0-09a0-4edf-96ba-a3deea363c28&pbi_source=linkShare', owner:'BSO Analytics', refresh:'Monthly - BD15' },
+  { cat:'Global Dashboard', name:'Glossary',                             url:'https://app.powerbi.com/links/973BqbDL4J?ctid=0159e9d0-09a0-4edf-96ba-a3deea363c28&pbi_source=linkShare', owner:'BSO Analytics', refresh:'As needed' },
+  { cat:'Global Dashboard', name:'Scope',                                url:'https://app.powerbi.com/links/QYSz5r5ETk?ctid=0159e9d0-09a0-4edf-96ba-a3deea363c28&pbi_source=linkShare', owner:'BSO Analytics', refresh:'As needed' },
+  { cat:'Global Dashboard', name:'Staff KPI',                            url:'https://app.powerbi.com/links/SjMpp-tOnf?ctid=0159e9d0-09a0-4edf-96ba-a3deea363c28&pbi_source=linkShare', owner:'BSO Analytics', refresh:'CBRE FTE Daily – BPO Monthly BD10' },
+  { cat:'Global Dashboard', name:'Summary by Service Line – Excl. GWS', url:'https://app.powerbi.com/links/_mwJlm7Vbk?ctid=0159e9d0-09a0-4edf-96ba-a3deea363c28&pbi_source=linkShare', owner:'BSO Analytics', refresh:'1 Month Arrears - EOM' },
+  { cat:'Global Dashboard', name:'Summary by Service Line – GWS Only',  url:'https://app.powerbi.com/groups/ebef90b5-7f66-48ec-a8eb-8deeca28d83b/reports/e13a9921-3b05-42e8-9179-f21c568c18d3/c4d484f72b6d0f9cab56?experience=power-bi', owner:'BSO Analytics', refresh:'1 Month Arrears - EOM' },
+  { cat:'Global Dashboard', name:'BSO Service Catalog',                  url:'https://app.powerbi.com/groups/ebef90b5-7f66-48ec-a8eb-8deeca28d83b/reports/355ee09d-b8a3-4ecf-ba52-91c65c7f6b10/ReportSection?ctid=0159e9d0-09a0-4edf-96ba-a3deea363c28&experience=power-bi', owner:'BSO Analytics', refresh:'' },
+  { cat:'Global Dashboard', name:'KPIs and Volumetrics (Transactional)', url:'https://app.powerbi.com/groups/ebef90b5-7f66-48ec-a8eb-8deeca28d83b/reports/2b6882d1-0d89-467a-9750-284cd6416019/7f08189f700ca2c35a01?experience=power-bi', owner:'BSO Analytics', refresh:'1 Month Arrears - EOM' },
+  { cat:'GWS',          name:'Coming soon',                              url:'', owner:'', refresh:'', soon:true },
+  { cat:'IA&R',         name:'IA&R Client Dashboard',                    url:'https://app.powerbi.com/links/lcx8m2sdeJ?ctid=0159e9d0-09a0-4edf-96ba-a3deea363c28&pbi_source=linkShare', owner:'BSO Analytics', refresh:'1 Month Arrears - EOM' },
+  { cat:'People',       name:'BSO People Database',                      url:'https://app.powerbi.com/groups/ebef90b5-7f66-48ec-a8eb-8deeca28d83b/reports/28cd2321-f28a-45a1-bb9e-1b6013c694c1/bec0ffe53e5553491f55?experience=power-bi', owner:'BSO Analytics', refresh:'Daily' },
+  { cat:'People',       name:'Exit Interview Details',                   url:'https://app.powerbi.com/groups/me/reports/4a6b95d6-2e15-48b3-b3cf-c938ad43eb4d/ReportSectionbc612a4f83700a586a20?experience=power-bi', owner:'People Team', refresh:'Quarterly' },
+  { cat:'People',       name:'People Insights',                          url:'https://app.powerbi.com/groups/me/reports/b9c58b25-fc15-4824-a49f-94d97fde6b38/ReportSection?experience=power-bi', owner:'People Team', refresh:'' },
+  { cat:'People',       name:'BSO People Database – Attrition',          url:'https://app.powerbi.com/groups/ebef90b5-7f66-48ec-a8eb-8deeca28d83b/reports/b507872f-699f-4fee-b99c-5f20751dab88/bec0ffe53e5553491f55?experience=power-bi', owner:'BSO Analytics', refresh:'Daily' },
+  { cat:'People',       name:'BSO People Database – Raw Data',           url:'https://app.powerbi.com/groups/ebef90b5-7f66-48ec-a8eb-8deeca28d83b/reports/45bfd64e-998d-40d0-af96-d41133a63642/ad0d968d1675ed5a4c02?experience=power-bi', owner:'BSO Analytics', refresh:'Daily' },
+  { cat:'People',       name:'BSO People – Attrition by Manager',        url:'https://app.powerbi.com/groups/ebef90b5-7f66-48ec-a8eb-8deeca28d83b/reports/5902b97b-98eb-40c2-b453-da41fcb48e7b/c2ff6cec7097e95c6b2a?experience=power-bi', owner:'BSO Analytics', refresh:'' },
+  { cat:'People',       name:'Org Chart',                                url:'https://orgchart.cbre.com/#/Org.Chart/BSO', owner:'RCOE', refresh:'' },
+  { cat:'PMA',          name:'BSO PMA Ultimus',                          url:'https://app.powerbi.com/links/cvb6EDhcjn?ctid=0159e9d0-09a0-4edf-96ba-a3deea363c28&pbi_source=linkShare', owner:'BSO Analytics', refresh:'Daily' },
+  { cat:'PMA',          name:'Capacity Dashboard',                       url:'https://app.powerbi.com/links/bVwNh4BDxs?ctid=0159e9d0-09a0-4edf-96ba-a3deea363c28&pbi_source=linkShare', owner:'BSO Analytics', refresh:'Daily' },
+  { cat:'PMA',          name:'PMA & BSO Transformation',                 url:'https://app.powerbi.com/links/Da5FqV4xP-?ctid=0159e9d0-09a0-4edf-96ba-a3deea363c28&pbi_source=linkShare', owner:'BSO Analytics', refresh:'' },
+  { cat:'PMA',          name:'PMA Client Dashboard',                     url:'https://app.powerbi.com/links/cNyyC_jHEa?ctid=0159e9d0-09a0-4edf-96ba-a3deea363c28&pbi_source=linkShare', owner:'BSO Analytics', refresh:'1 Month Arrears - EOM' },
+  { cat:'PMA',          name:'BSO PMA Pulse',                            url:'https://app.powerbi.com/links/Lh1aLM3z8i?ctid=0159e9d0-09a0-4edf-96ba-a3deea363c28&pbi_source=linkShare', owner:'BSO Analytics', refresh:'Daily' },
+  { cat:'PMA',          name:'PMA SLA Dashboard',                        url:'https://app.powerbi.com/links/Yd5S0jRaz-?ctid=0159e9d0-09a0-4edf-96ba-a3deea363c28&pbi_source=linkShare', owner:'BSO Analytics', refresh:'Daily' },
+  { cat:'PMA',          name:'BSO AR Cash Receipts Analysis',            url:'https://app.powerbi.com/links/OwgdBs6lSj?ctid=0159e9d0-09a0-4edf-96ba-a3deea363c28&pbi_source=linkShare', owner:'BSO Analytics', refresh:'Daily' },
+  { cat:'PMA',          name:'BSO PMA US AR Analysis',                   url:'https://app.powerbi.com/links/AiVbgc6iTq?ctid=0159e9d0-09a0-4edf-96ba-a3deea363c28&pbi_source=linkShare', owner:'BSO Analytics', refresh:'Daily' },
+  { cat:'PMA',          name:'BSO PMA US Financial Ops',                 url:'https://app.powerbi.com/groups/me/reports/0b1bbe83-18b8-4048-b84e-c288bc3df254/0522d7eb951a70e9c2d8?ctid=0159e9d0-09a0-4edf-96ba-a3deea363c28&experience=power-bi', owner:'BSO Analytics', refresh:'' },
+  { cat:'Portfolio Services', name:'Coming soon',                        url:'', owner:'', refresh:'', soon:true },
+  { cat:'Odyssey',      name:'Odyssey Dashboard',                        url:'https://app.powerbi.com/groups/ebef90b5-7f66-48ec-a8eb-8deeca28d83b/reports/e0c3f289-c51f-44ad-a894-dca66e822cc5/cdaba98d8fcdae2e431a?ctid=0159e9d0-09a0-4edf-96ba-a3deea363c28&experience=power-bi', owner:'BSO Analytics', refresh:'' },
+  { cat:'Odyssey',      name:'Odyssey KPI Summary',                      url:'https://app.powerbi.com/groups/ebef90b5-7f66-48ec-a8eb-8deeca28d83b/reports/a63acc5b-6c7b-4094-91c7-fb9f040c30af/5d2155170ac200c34e9b?experience=power-bi', owner:'', refresh:'' },
+  { cat:'Odyssey',      name:'Odyssey BSO Dashboard',                    url:'https://app.powerbi.com/groups/me/reports/aac87fde-d339-49af-ba36-ff5bf78257ed/5a73ff6285dc531f599c?ctid=0159e9d0-09a0-4edf-96ba-a3deea363c28&experience=power-bi', owner:'', refresh:'' },
+  { cat:'VMO',          name:'VMO Homepage',                             url:'https://app.powerbi.com/groups/ebef90b5-7f66-48ec-a8eb-8deeca28d83b/reports/73d679cf-7aee-42c6-be93-2d55a850b403/abfe8e861886882432b0?experience=power-bi', owner:'BSO Analytics', refresh:'' },
+  { cat:'VMO',          name:'BPO Spend and FTE',                        url:'https://app.powerbi.com/groups/ebef90b5-7f66-48ec-a8eb-8deeca28d83b/reports/97b39944-8cbf-4d9f-bd28-84b999c147bd/4d9081e0410a0898d79c?experience=power-bi', owner:'BSO Analytics', refresh:'Daily' },
+  { cat:'VMO',          name:'VMO / Procurement Processes',              url:'https://cbre-my.sharepoint.com/:b:/r/personal/steve_turner_cbre_com1/Documents/VMO/Public%20Sharing/BSO%20VMO%20Process%20Details%20and%20Important%20Information.pdf?csf=1&web=1&e=rORWsL', owner:'BSO Analytics', refresh:'' },
+  { cat:'VMO',          name:'VMO Dashboard – Procurement View',         url:'https://app.powerbi.com/groups/ebef90b5-7f66-48ec-a8eb-8deeca28d83b/reports/b7ffb017-06e4-4544-b1b6-7a90a011cfde/47e46b72f8f22beebf4c?ctid=0159e9d0-09a0-4edf-96ba-a3deea363c28&experience=power-bi', owner:'BSO Analytics', refresh:'' },
+  { cat:'VMO',          name:'VMO Contract Abstract',                    url:'https://app.powerbi.com/groups/ebef90b5-7f66-48ec-a8eb-8deeca28d83b/reports/9c4f92a1-f291-4530-9568-7438d6dfffda/701bd1cfbbe14475d750?experience=power-bi', owner:'BSO Analytics', refresh:'Daily' },
+  { cat:'VMO',          name:'Consulting Summary',                       url:'https://app.powerbi.com/groups/f389038c-d8f2-4857-bef0-9bdca7b5ebcd/reports/14dcd234-8447-4da1-a012-2c9c8e2ac2fb/db20e70e50c7b9203450?experience=power-bi', owner:'BSO Analytics', refresh:'' },
+  { cat:'Platform',     name:'Audit & Compliance',                       url:'https://app.powerbi.com/groups/ebef90b5-7f66-48ec-a8eb-8deeca28d83b/reports/66dc5ee7-9042-4ce7-a0bf-02253816dcda/ReportSection?experience=power-bi', owner:'BSO Analytics', refresh:'Daily' },
+  { cat:'Platform',     name:'Operational Excellence – IBK',             url:'https://app.powerbi.com/groups/f690b7ab-64d4-4ac8-88c1-71a49c710e41/reports/b3eeccf4-c36d-48f8-8586-4a4dfa4515cb/18619e28c5babcdc239c?ctid=0159e9d0-09a0-4edf-96ba-a3deea363c28&experience=power-bi', owner:'BSO Operational Excellence', refresh:'' },
+  { cat:'Platform',     name:'Projects',                                 url:'https://app.powerbi.com/groups/f389038c-d8f2-4857-bef0-9bdca7b5ebcd/reports/0ec02c61-7d88-48c8-9d2b-f01e75607706/ReportSection?experience=power-bi', owner:'BSO Analytics', refresh:'By 1st each month' },
+  { cat:'Platform',     name:'BSO PMO Projects Summary',                 url:'https://app.powerbi.com/groups/f389038c-d8f2-4857-bef0-9bdca7b5ebcd/reports/1007fa66-abc3-45bd-8c68-e9fad0b12bc6/f98b726b1fae0f0cae89?experience=power-bi', owner:'BSO Analytics', refresh:'By 1st each month' },
+  { cat:'Client Care',  name:'BSO Global Relationship Management',       url:'https://app.powerbi.com/groups/ebef90b5-7f66-48ec-a8eb-8deeca28d83b/reports/8ee3fe50-4db8-4871-b026-91919b264f4f/07ff1d5028d8b45628a1?experience=power-bi', owner:'BSO Analytics', refresh:'' },
+  { cat:'Client Care',  name:'Platform Summary – for PPT',              url:'https://app.powerbi.com/groups/ebef90b5-7f66-48ec-a8eb-8deeca28d83b/reports/9420e222-0590-4047-baf6-b3098211059f/4f931273005e5f68b4ca?experience=power-bi', owner:'BSO Analytics', refresh:'' },
+  { cat:'Client Care',  name:'Service Delivery Summary – for PPT',      url:'https://app.powerbi.com/groups/ebef90b5-7f66-48ec-a8eb-8deeca28d83b/reports/9aca0271-7b3e-4a02-8c79-f83151295572/2b40dffe7578c43912d0?experience=power-bi', owner:'BSO Analytics', refresh:'' },
+  { cat:'Leadership Reports', name:"MBR's",                             url:'https://cbre-my.sharepoint.com/my?id=%2Fpersonal%2Fsteve%5Fturner%5Fcbre%5Fcom1%2FDocuments%2FLeadership%20Projects%2FMBR%2FPPT%20Versions', owner:'', refresh:'' },
+  { cat:'Leadership Reports', name:"Platform QBR's",                   url:'https://cbre-my.sharepoint.com/:f:/g/personal/steve_turner_cbre_com1/Ej0HtfzjnupGl_wCcRghrzkBqZoLeIKCiuL9CN1K_JYbJw', owner:'', refresh:'' },
+  { cat:'Leadership Reports', name:"Service Delivery QBR's",           url:'https://cbre-my.sharepoint.com/:f:/g/personal/steve_turner_cbre_com1/Evym5l0JcPJEkF7AiNfoDycBHTFp7KQwI6AXOmvM1thGXA', owner:'', refresh:'' },
+  { cat:'Leadership Reports', name:'CFO Decks',                        url:'https://cbre-my.sharepoint.com/my?id=%2Fpersonal%2Fsteve%5Fturner%5Fcbre%5Fcom1%2FDocuments%2FLeadership%20Projects%2FQuarterly%20CFO%20Deck%2FFinal%20Versions', owner:'', refresh:'' },
+  { cat:'Leadership Reports', name:'BSO Technology',                   url:'https://cbre-my.sharepoint.com/:p:/r/personal/danielle_patterson_cbre_com/_layouts/15/Doc.aspx?sourcedoc=%7BEC14F7FA-53C4-4B7F-A720-066F9B3A95B1%7D&file=BSO%20Technology%20v3.pptx&action=edit', owner:'', refresh:'' },
+  { cat:'Leadership Reports', name:'Service Location Strategy',        url:'https://cbre-my.sharepoint.com/:p:/r/personal/danielle_patterson_cbre_com/_layouts/15/Doc.aspx?sourcedoc=%7B967500C2-71F6-4C5E-9A38-5C2F52E1257E%7D&file=Service%20Location%20Strategy%202025%20Sept.pptx&action=edit', owner:'', refresh:'' },
+  { cat:'Leadership Reports', name:'GCC One Pager',                    url:'https://cbre-my.sharepoint.com/personal/danielle_patterson_cbre_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fdanielle%5Fpatterson%5Fcbre%5Fcom%2FDocuments%2FGlobal%20Platform%20Team%2FYou%20Matter%2FGCC%20One%2DPager%2Epdf', owner:'', refresh:'' },
+  { cat:'Leadership Reports', name:'Town Hall Decks Examples',         url:'https://cbre-my.sharepoint.com/:f:/r/personal/greg_pearson_cbre_com/Documents/Desktop/BSO%20Town%20Hall%20Samples', owner:'', refresh:'' },
+  { cat:'BTO',          name:'TTRP Dashboard',                          url:'https://app.powerbi.com/groups/ebef90b5-7f66-48ec-a8eb-8deeca28d83b/reports/c33201be-3933-4f90-b02a-5cb68529ad10/955fc32283617d319833?experience=power-bi', owner:'', refresh:'' },
+  { cat:'BTO',          name:'BTO KPI Dashboard',                       url:'https://app.powerbi.com/groups/ebef90b5-7f66-48ec-a8eb-8deeca28d83b/reports/1b3a9b0f-b9b3-4636-860b-52fe2ae01e69/4a10992d500108000c9e?experience=power-bi', owner:'', refresh:'' },
+];
+
+function getType(d) {
+  if (d.soon || !d.url) return 'soon';
+  if (d.url.includes('orgchart.cbre.com')) return 'org';
+  if (d.url.includes('powerbi.com'))       return 'pbi';
+  if (d.url.includes('smartsheet.com'))    return 'sheet';
+  if (d.url.includes('.pptx'))             return 'ppt';
+  if (d.url.includes('sharepoint.com') || d.url.includes('cbre-my')) return 'sp';
+  return 'pbi';
+}
+
+const typeLabels = { pbi:'Power BI', sheet:'Smartsheet', sp:'SharePoint', ppt:'PowerPoint', org:'Org Chart', soon:'Coming Soon' };
+const typeIcons  = { pbi:'ti-chart-dots-3', sheet:'ti-table', sp:'ti-brand-sharepoint', ppt:'ti-presentation', org:'ti-sitemap', soon:'ti-clock' };
+
+function refreshClass(r) {
+  if (!r) return null;
+  const l = r.toLowerCase();
+  if (l.includes('daily'))                        return 'daily';
+  if (l.includes('quarterly'))                    return 'quarterly';
+  if (l.includes('arrears') || l.includes('eom')) return 'arrears';
+  if (l.includes('month') || l.includes('bd'))    return 'monthly';
+  return null;
+}
+
+function renderLinkCard(d) {
+  const type = getType(d);
+  const tag  = d.url && !d.soon ? 'a' : 'div';
+  const el   = document.createElement(tag);
+  el.className = `link-card ${type}`;
+  if (d.url && !d.soon) { el.href = d.url; el.target = '_blank'; el.rel = 'noopener noreferrer'; }
+
+  const rc  = refreshClass(d.refresh);
+  const wip = d.wip ? `<span class="wip-badge">WIP</span>` : '';
+  const refreshHTML = rc
+    ? `<span class="refresh-chip ${rc}"><span class="rdot"></span>${d.refresh}</span>` : '';
+  const ownerHTML = d.owner
+    ? `<div class="link-card-owner"><i class="ti ti-user"></i>${d.owner}</div>` : '';
+
+  el.innerHTML = `
+    <div class="link-card-header">
+      <div class="link-card-title"><i class="ti ${typeIcons[type]}" aria-hidden="true"></i>${d.name}${wip}</div>
+      <span class="link-type ${type}">${typeLabels[type]}</span>
+    </div>
+    <div class="link-card-meta">${ownerHTML}${refreshHTML}</div>`;
+  return el;
+}
+
+/* ── Home grid ── */
+function buildHome() {
+  const grid = document.getElementById('homeGrid');
+  grid.innerHTML = '';
+  CATS.forEach(cat => {
+    const items = data.filter(d => d.cat === cat.name);
+    const pbiCount = items.filter(d => getType(d) === 'pbi').length;
+    const spCount  = items.filter(d => ['sp','ppt'].includes(getType(d))).length;
+
+    const pills = [];
+    if (pbiCount)           pills.push(`${pbiCount} Power BI`);
+    if (spCount)            pills.push(`${spCount} SharePoint`);
+    if (items.some(d => d.soon)) pills.push('Coming soon');
+
+    const card = document.createElement('div');
+    card.className = 'home-card';
+    card.innerHTML = `
+      <div class="home-card-icon"><i class="ti ${cat.icon}" aria-hidden="true"></i></div>
+      <div class="home-card-name">${cat.name}</div>
+      <div class="home-card-count">${items.length} dashboard${items.length !== 1 ? 's' : ''}</div>
+      <div class="home-card-types">${pills.map(p => `<span class="home-type-pill">${p}</span>`).join('')}</div>
+      <div class="home-card-cta">View dashboards <i class="ti ti-arrow-right" aria-hidden="true"></i></div>`;
+    card.onclick = () => openCategory(cat.name);
+    grid.appendChild(card);
+  });
+}
+
+/* ── Filter home by search ── */
+let searchTimer = null;
+function filterHome() {
+  clearTimeout(searchTimer);
+  const raw = document.getElementById('homeSearch').value || '';
+  if (!raw) { navigate('home'); buildHome(); return; }
+  if (raw.length < 2) return;
+  searchTimer = setTimeout(() => _doSearch(raw), 300);
+}
+function _doSearch(raw) {
+  const q = raw.toLowerCase();
+
+  const matches = data.filter(d =>
+    d.name.toLowerCase().includes(q) ||
+    d.cat.toLowerCase().includes(q) ||
+    (d.owner||'').toLowerCase().includes(q)
+  );
+
+  document.getElementById('search-heading').textContent = `"${document.getElementById('homeSearch').value}"`;
+  document.getElementById('search-desc').textContent = `${matches.length} dashboard${matches.length !== 1 ? 's' : ''} matched across all categories`;
+
+  const container = document.getElementById('search-links');
+  container.innerHTML = '';
+  if (!matches.length) {
+    container.innerHTML = '<p style="color:#7F8480;font-size:13px;padding:1rem 0;">No dashboards found.</p>';
+  } else {
+    matches.forEach(d => container.appendChild(renderLinkCard(d)));
+  }
+
+  navigate('search');
+}
+function openCategory(catName) {
+  const cat   = CATS.find(c => c.name === catName);
+  const items = data.filter(d => d.cat === catName);
+  const pbiN  = items.filter(d => getType(d) === 'pbi').length;
+  const liveN = items.filter(d => !d.soon).length;
+
+  document.getElementById('cat-page-title').textContent = `${catName} · Dashboards & Reports`;
+  document.getElementById('cat-heading').textContent = catName;
+  document.getElementById('cat-desc').textContent = cat ? cat.desc : '';
+
+  document.getElementById('cat-stats').innerHTML = `
+    <div class="stat-item"><div class="stat-num">${items.length}</div><div class="stat-lbl">Total dashboards</div></div>
+    <div class="stat-sep"></div>
+    <div class="stat-item"><div class="stat-num">${pbiN}</div><div class="stat-lbl">Power BI reports</div></div>
+    <div class="stat-sep"></div>
+    <div class="stat-item"><div class="stat-num">${liveN}</div><div class="stat-lbl">Live links</div></div>`;
+
+  const container = document.getElementById('cat-links');
+  container.innerHTML = '';
+  items.forEach(d => container.appendChild(renderLinkCard(d)));
+
+  document.getElementById('cat-footer-text').textContent =
+    `BSO Analytics · ${catName} · Internal Reference`;
+
+  navigate('category');
+}
+
+/* ── Navigation ── */
+function navigate(dest) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const map = { home:'page-home', category:'page-category', search:'page-search' };
+  document.getElementById(map[dest]).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+buildHome();
+</script>
+</body>
+</html>
